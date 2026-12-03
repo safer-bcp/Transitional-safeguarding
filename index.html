@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Transitional Safeguarding Toolkit</title>
-<meta name="description" content="Practitioner toolkit for BCP Adult Social Care workers supporting care-experienced and safeguarding-involved young adults aged 18–21.">
+<meta name="description" content="Practitioner toolkit for BCP Adult Social Care and partner practitioners supporting young adults aged 18–25 in transition, whether or not they meet Adult Social Care criteria.">
 <style>
 /* Safer BCP Partnership brand — palette from Brand Guidelines v1.1 (March 2022). Standard font: Arial. */
 :root{
@@ -172,6 +172,27 @@ input[type="search"]{width:100%;max-width:420px;font:inherit;padding:9px 12px;bo
 .guide li{margin:.25em 0;font-size:.92rem}
 .guide .use{background:var(--s-purple);padding:8px 10px;font-size:.9rem;margin:6px 0}
 .guide a.src{font-size:.86rem;font-weight:700}
+.stats{grid-template-columns:1fr}
+@media (min-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat .num{font-size:2rem;font-weight:700;line-height:1.1;color:var(--ct,var(--heading));margin:0 0 6px}
+.stat p{font-size:.92rem}
+.stat .note{font-size:.82rem;color:var(--muted)}
+.concern h4{font-size:1.05rem}
+.routes{display:grid;gap:12px;grid-template-columns:1fr;margin:8px 0 6px}
+@media (min-width:820px){.routes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.route{display:flex;flex-direction:column;justify-content:flex-start;font:inherit;text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:var(--radius);padding:14px 16px;color:var(--text);box-shadow:var(--shadow)}
+.route:hover,.route:focus-visible{background:var(--cs)}
+.route strong{display:block;font-size:1.02rem;color:var(--heading);margin-bottom:4px}
+.route span{display:block;font-size:.9rem;color:var(--muted)}
+.route em{display:block;font-style:normal;font-weight:700;font-size:.88rem;color:var(--ct);margin-top:8px}
+.sharelink{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem;color:var(--muted);margin:4px 0 14px}
+.sharelink code{background:var(--surface-2);padding:3px 6px;border-radius:2px;color:var(--text);word-break:break-all}
+.sharelink button{font:inherit;font-size:.84rem;font-weight:700;border:1px solid var(--line);background:var(--surface);border-radius:2px;padding:4px 10px;cursor:pointer}
+.concern .lbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--ct,var(--muted));margin:10px 0 2px}
+.concern ul{margin:.1em 0 .4em;padding-left:1.1em}
+.concern li{margin:.2em 0;font-size:.92rem}
+.concern .esc{background:var(--s-pink);border-left:4px solid var(--sb-pink);padding:6px 10px;font-size:.88rem;margin-top:10px}
 .sar{--c:var(--sb-blue)}
 .do{--c:var(--sb-green)}
 .dont{--c:var(--sb-pink)}
@@ -204,7 +225,7 @@ footer p{margin:0 0 8px;max-width:700px}
   <div class="wrap">
     <p class="eyebrow">Adult Social Care &amp; Community Safety · BCP</p>
     <h1>Transitional Safeguarding Toolkit</h1>
-    <p class="sub">For Adult Social Care practitioners supporting young adults aged 18–21 (up to 25) who have been in care, on a child protection plan or known as a Child in Need.</p>
+    <p class="sub">For Adult Social Care and partner practitioners supporting young adults aged 18–25 who have been in care, on a child protection plan or known as a Child in Need, or who are at risk of serious violence, whether or not they meet Adult Social Care criteria.</p>
     <span class="draft">DRAFT · confirm contacts before use</span>
   </div>
 </header>
@@ -215,6 +236,7 @@ footer p{margin:0 0 8px;max-width:700px}
   <div class="wrap tabbtns" role="tablist">
     <button role="tab" aria-selected="true" data-tab="start" data-c="pink">Start here</button>
     <button role="tab" aria-selected="false" data-tab="check" data-c="blue">Needs &amp; risk check</button>
+    <button role="tab" aria-selected="false" data-tab="below" data-c="green">Below ASC threshold</button>
     <button role="tab" aria-selected="false" data-tab="pathway" data-c="orange">Transition pathway</button>
     <button role="tab" aria-selected="false" data-tab="legal" data-c="purple">Legal levers</button>
     <button role="tab" aria-selected="false" data-tab="works" data-c="green">Evidence-based approaches</button>
@@ -234,8 +256,16 @@ footer p{margin:0 0 8px;max-width:700px}
 
   <div class="callout danger"><p><strong>Immediate danger?</strong> Call <strong>999</strong>. Adult safeguarding concern: <strong>01202 123654</strong> (office hours) or <strong>0300 123 9895</strong> (out of hours). Mental health crisis: <strong>Connection 0800 652 0190</strong> (24/7).</p></div>
 
+  <h3 style="margin-top:6px">Where do you need to start?</h3>
+  <p style="margin:0 0 4px">Does the young person meet the criteria for Adult Social Care support?</p>
+  <div class="routes">
+    <button class="route" type="button" data-go="check" data-c="blue"><strong>Yes, or they are being assessed</strong><span>Use the needs and risk check, the transition pathway and the handover checklist.</span><em>Go to Needs &amp; risk check &rarr;</em></button>
+    <button class="route" type="button" data-go="below" data-c="green"><strong>No, they are not eligible</strong><span>Services by type of concern, a below-threshold pathway and a checklist. "Not eligible" is not the end.</span><em>Go to Below ASC threshold &rarr;</em></button>
+    <button class="route" type="button" data-go="check" data-c="orange"><strong>Not sure</strong><span>If they appear to have care and support needs, ASC must assess them (Care Act s9). Contact the ASC Hub: 01202 123654, aschub@bcpcouncil.gov.uk. Meanwhile, use the needs and risk check.</span><em>Go to Needs &amp; risk check &rarr;</em></button>
+  </div>
+
   <div class="grid g3">
-    <div class="card"><h4>Who is this for?</h4><p>Young adults aged 18–21 (up to 25 for care leavers) with a history of care, child protection or Child in Need involvement, especially where there is exploitation, homelessness, poor mental health, substance use or contact with the police.</p></div>
+    <div class="card"><h4>Who is this for?</h4><p>Young adults aged 18–25 with a history of care, child protection or Child in Need involvement, or who are exposed to exploitation, serious violence or harmful attitudes, whether or not they meet ASC criteria. It is for ASC workers and partners: Community Safety, police, probation, housing, health, colleges and voluntary services.</p></div>
     <div class="card"><h4>Why now?</h4><p>BCP's Preparing for Adulthood Strategy 2025–2027 already commits the council to “a clear pathway for transitional safeguarding”. Ofsted (Dec 2024) found support for care leavers drops off as they approach 21. New Care Leaver Local Offer guidance takes effect on <strong>30 Sept 2026</strong> and expects every council department, ASC included, to help prevent cliff edges at 18.</p></div>
     <div class="card"><h4>The key point</h4><p>You do not need a high-risk panel to act. The Care Act s42 duty covers adults with <em>needs for care and support</em>, whether or not the council is meeting them. A s9 assessment is triggered by the <em>appearance</em> of need.</p></div>
   </div>
@@ -256,6 +286,7 @@ footer p{margin:0 0 8px;max-width:700px}
   <h3>How to use this toolkit</h3>
   <ol>
     <li><strong>Needs &amp; risk check:</strong> tick what you know about the person to get suggested actions, legal levers and services. You can copy the summary into case notes.</li>
+    <li><strong>Below ASC threshold:</strong> for young adults who do not meet Adult Social Care criteria: a pathway, services by type of concern, a checklist and local data. It has its own direct link for partners.</li>
     <li><strong>Transition pathway:</strong> what should happen from 17 to 25, and when.</li>
     <li><strong>Services:</strong> a searchable directory. Services shaded orange stop at 18 or 19, so plan the handover early.</li>
     <li><strong>Further guidance:</strong> national guidance beyond the YEF (inspectorates, NICE, SAR learning) with notes on how to use each one in BCP.</li>
@@ -307,6 +338,40 @@ footer p{margin:0 0 8px;max-width:700px}
     </form>
     <div id="result" aria-live="polite"></div>
   </div>
+</section>
+
+<!-- BELOW THRESHOLD -->
+<section class="panel" id="below" data-c="green" role="tabpanel">
+  <h2>Below the ASC threshold</h2>
+  <p class="lead">For young adults aged 18 to 25 who are exposed to serious violence, harmful attitudes or extremist ideas but do not meet Adult Social Care eligibility. None of the services below depends on an ASC eligibility decision.</p>
+  <div class="callout"><p><strong>"Not eligible" is not the end.</strong> The Care Act s2 prevention duty applies to all adults in BCP, not only those with eligible needs. Before closing, record a prevention plan, agree who will be the young person’s lead professional, and refer on. Where several agencies are involved, ask for a post-18 multi-agency risk management meeting (MARM). Focus on behaviour and risk, not lawful opinions, and treat non-engagement as a sign of need.</p></div>
+  <p class="sharelink">Direct link to this section: <code id="belowLink">https://safer-bcp.github.io/Transitional-safeguarding/#below</code><button type="button" id="copyBelowLink">Copy link</button><span id="belowLinkMsg" role="status" aria-live="polite"></span></p>
+  <div class="callout danger"><p><strong>Immediate risk?</strong> Call <strong>999</strong> if there is a threat to life, a weapon, or talk of planning an attack. If the young person appears to have care and support needs and cannot protect themselves, raise an adult safeguarding concern: <strong>01202 123654</strong>.</p></div>
+  <h3>Below-threshold pathway</h3>
+  <ol class="timeline">
+    <li><span class="dot">1</span><h4>Spot the concern</h4><p>Misogyny or relationship abuse, extremist ideas, a fascination with violence, weapon carrying, drugs or county lines, or ASB that is escalating. Use the services by concern below.</p></li>
+    <li><span class="dot">2</span><h4>Record the ASC decision</h4><p>Record whether they are eligible and why. Remember the s9 duty is triggered by the <em>appearance</em> of need, and a s42 enquiry applies if they have care and support needs and cannot protect themselves from abuse or neglect. Explain the outcome to the young person.</p></li>
+    <li><span class="dot">3</span><h4>Agree a lead and a prevention plan</h4><p>Name a lead professional the young person agrees to (for care leavers, usually their PA). Record a short prevention plan under the Care Act s2 duty: goals, who does what, and by when. If several agencies are involved, ask for a post-18 multi-agency risk management meeting (MARM).</p></li>
+    <li><span class="dot">4</span><h4>Refer on</h4><p>With consent, refer to the services that fit the concern and the needs behind it: housing, mental health, neurodiversity, substance use, education or work. Seek Prevent advice, make an NRM referral or Duty to Notify, or share intelligence with the police where relevant.</p></li>
+    <li><span class="dot">5</span><h4>Review and escalate</h4><p>Review within 3 months and at trigger points: arrest, a weapon, a new relationship, losing housing, going missing. If risk increases, escalate to the police, Prevent, MARAC or s42 safeguarding. Don’t close for non-engagement without a review.</p></li>
+  </ol>
+  <h3>Services by concern</h3>
+  <div class="filters" id="concernFilters" role="group" aria-label="Filter by concern"></div>
+  <div class="grid g2" id="concernCards"></div>
+  <h3>Below-threshold checklist</h3>
+  <p class="lead">Use when a young adult is not eligible for ASC support, or while eligibility is being decided. Ticks are not saved, so copy the summary into the case record.</p>
+  <div class="check" id="checkList2"></div>
+  <div class="btnrow" style="margin-top:12px"><button class="btn primary" type="button" id="copyChecklist2">Copy checklist summary</button></div>
+  <p id="copyMsg3" class="meta" role="status" aria-live="polite" style="color:var(--muted);font-size:.84rem"></p>
+  <h3>The local picture (public data)</h3>
+  <div class="grid stats" style="margin-bottom:14px">
+    <div class="card stat" data-c="pink"><p class="num">24%</p><p>of people stopped and searched in BCP were aged 18–24 (857 of 3,636, October 2023 to September 2026), although 18–24s are 9% of residents. They were 26% of drug searches and 22% of weapon searches.</p><p class="note">Stop and search reflects where and when police patrol, and includes visitors, so it is not a measure of offending. Sources: police.uk; Census 2021.</p></div>
+    <div class="card stat" data-c="blue"><p class="num">83%</p><p>of knife and offensive weapon cautions and convictions in the Dorset Police area were of adults aged 18+ (177 of 214, year to June 2026), up from 147 the year before.</p><p class="note">Covers BCP and Dorset Council areas. Source: Ministry of Justice.</p></div>
+    <div class="card stat" data-c="orange"><p class="num">40.8</p><p>hospital admissions for violence per 100,000 people in BCP (2022/23 to 2024/25, 490 admissions), significantly higher than England (31.9). Recorded violence offences are lower than England (23.1 vs 31.4 per 1,000 people, 2025/26).</p><p class="note">All ages. Source: OHID Fingertips.</p></div>
+    <div class="card stat" data-c="purple"><p class="num">4 in 5</p><p>Prevent referrals of 18–25-year-olds in the South West did not reach Channel in 2024/25: only 20 of 99 were assessed as suitable. Nationally, 18–25s were 16% of referrals (1,384 of 8,778).</p><p class="note">Regional data; no BCP figure is published. Source: Home Office.</p></div>
+  </div>
+  <p class="meta" style="color:var(--muted);font-size:.84rem;margin-top:-4px">Sources: <a href="https://data.police.uk/" target="_blank" rel="noopener">police.uk stop and search data</a> (Dorset Police, located within the BCP boundary); <a href="https://www.nomisweb.co.uk/sources/census_2021" target="_blank" rel="noopener">Census 2021</a>; <a href="https://www.gov.uk/government/statistics/knife-and-offensive-weapon-sentencing-statistics-april-to-june-2026" target="_blank" rel="noopener">Knife and offensive weapon sentencing statistics</a>; <a href="https://fingertips.phe.org.uk/" target="_blank" rel="noopener">OHID Fingertips</a> (violent crime indicators); <a href="https://www.gov.uk/government/statistics/individuals-referred-to-prevent-to-march-2025" target="_blank" rel="noopener">Individuals referred to Prevent, 2024/25</a>. Checked December 2026.</p>
+  <p class="meta" style="margin-top:12px;color:var(--muted);font-size:.84rem">Contacts checked online in December 2026. Confirm referral routes and age limits locally before relying on them.</p>
 </section>
 
 <!-- PATHWAY -->
@@ -469,8 +534,12 @@ function show(id){
   tabs.forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===id)));
   tabSel.value=id; const cur=tabs.find(b=>b.dataset.tab===id); if(cur){tabSel.parentElement.dataset.c=cur.dataset.c;}
   document.querySelectorAll('section.panel').forEach(s=>s.classList.toggle('active', s.id===id));
+  try{history.replaceState(null,'',id==='start'?location.pathname+location.search:'#'+id);}catch(e){}
   window.scrollTo({top:0});
 }
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&tabs.some(b=>b.dataset.tab===h))show(h);};
+window.addEventListener('hashchange',fromHash);
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
 tabSel.parentElement.dataset.c=tabs[0].dataset.c;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -520,6 +589,7 @@ const SERVICES=[
 /* ---------- data: legal ---------- */
 const LEGAL={
  s42:{n:'Care Act s42: safeguarding enquiry',d:'Applies to an adult with needs for care and support (whether or not the council meets them) who is experiencing or at risk of abuse or neglect and cannot protect themselves because of those needs. Covers exploitation, modern slavery, domestic abuse and self-neglect (statutory guidance, Chapter 14). Eligible needs are not required.'},
+ s2:{n:'Care Act s2: prevention duty',d:'The council must provide or arrange services that "contribute towards preventing or delaying the development" of care and support needs for adults in its area. It is not limited to people with eligible needs, so a "not eligible" outcome should still end with a prevention plan and a referral on. See the Below ASC threshold tab.'},
  s9:{n:'Care Act s9/s11: needs assessment',d:'The duty to assess is triggered where it appears an adult may have care and support needs. The duty still applies after a refusal if the person lacks capacity to refuse and an assessment is in their best interests, or if they are experiencing or at risk of abuse or neglect.'},
  s58:{n:'Care Act s58–66: transition assessment',d:'For a child likely to have needs after 18, where assessment would be of "significant benefit". Start before 18. Children’s services continue until adult arrangements are in place (s66).'},
  s67:{n:'Care Act s67–68: independent advocacy',d:'Where the person would have substantial difficulty being involved in their assessment or safeguarding enquiry and has no appropriate person to support them. This is common for care leavers.'},
@@ -569,6 +639,7 @@ const IND=[
  {id:'isolated',l:'Isolated, with no trusted adult',s:'No family support, has lost their PA or worker',tags:['advice','care'],act:['Consider independent advocacy under Care Act s67 for assessments and enquiries.','Offer a mentoring or trusted-adult option. The evidence favours 6 months or more of weekly contact.','Care leavers: the 333 Hub and the Insight peer group.'],leg:['s67'],works:['Mentoring'],prio:3},
  {id:'capacity',l:'Learning disability, autism, ADHD, brain injury or concerns about decision-making',s:'',tags:['safeguard'],act:['Complete a Care Act s9 needs assessment; the appearance of need is enough.','Assess capacity for specific decisions where coercion or exploitation is suspected.'],leg:['s9','mca','s67'],prio:2},
  {id:'parent',l:'Young parent or pregnant',s:'',tags:['mh'],act:['Ofsted found a gap in support for young parents over 21. Check the PA and Local Offer support.','Steps2Wellbeing offers perinatal support. Follow children’s safeguarding procedures if there are concerns about the child.'],leg:['leaving'],prio:3},
+ {id:'attitudes',l:'Harmful attitudes or interest in extreme violence',s:'Misogyny, extremist ideas, hateful views, fascination with attacks',tags:[],act:['Open the Below ASC threshold tab for services by concern, including Up2U, the Respect Phoneline and the Dorset Police Prevent team (advice: 01202 222 777).','Ask the Prevent team for advice even if you are unsure; a clear ideology is not needed. If the case closes, agree who will lead next.','Focus on behaviour and risk rather than lawful opinions, and look at the needs behind it: isolation, neurodiversity, mental health.'],leg:['s2'],works:['Mentoring','CBT skills programmes'],prio:2},
  {id:'disengage',l:'Not engaging / missing appointments',s:'',tags:[],act:['Don’t close the case for non-engagement without a safeguarding review. National SAR learning shows that rigid "Did Not Attend" rules put young people at risk.','Change the approach: a different time, place, method (text or WhatsApp) or worker the young person trusts.'],leg:['s42'],prio:3}
 ];
 
@@ -687,6 +758,87 @@ sf.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;s
 document.getElementById('svcSearch').addEventListener('input',renderSvc);
 renderSvc();
 
+/* ---------- data + render: below-threshold service map ---------- */
+const CONCERNS=[
+ {k:'misogyny',s:'Misogyny and VAWG',c:'pink',t:'Misogyny, relationship abuse and VAWG',
+  signs:['Hostile or degrading views about women and girls, or heavy use of "manosphere" or incel content','Controlling, jealous or abusive behaviour towards a partner','Sharing intimate images without consent, or harassment online or in person'],
+  first:['Talk about it directly and without judgement. Focus on the behaviour and its impact on others.','If a partner may be at risk, complete a DASH risk assessment and refer to MARAC if the risk is high.'],
+  local:['Up2U: Creating Healthy Relationships (BCP and Dorset). For people aged 16+ who use abusive behaviour in relationships and want to change. Self-referral or professional referral: Up2U@bcpcouncil.gov.uk','MARAC, for partners at high risk'],
+  nat:['Respect Phoneline 0808 802 4040 (Mon–Fri 10am–5pm), for anyone worried about their own abusive behaviour','Talk, Listen, Change: men’s behaviour change programme (talklistenchange.org.uk)','StopSO: support for worries about sexual behaviour or thoughts (stopso.org.uk)'],
+  esc:'A partner or child at risk, or a sexual offence: contact the police and follow domestic abuse or child safeguarding procedures.'},
+ {k:'extremism',s:'Extremist ideas',c:'purple',t:'Extremist ideas below the counter-terrorism threshold',
+  signs:['Sympathy for extremist groups or attacks','Hateful views about particular groups, or a strong "us and them" grievance','Sharing or seeking out extremist material online'],
+  first:['Ask the Dorset Police Prevent team for advice early (01202 222 777, dorsetprevent@dorset.police.uk). A clear ideology is not needed to seek advice or refer.','If Prevent or Channel closes the case, agree who will lead next so the young person is not left without support.'],
+  local:['Prevent referral: Dorset Police online referral form, or the national Prevent advice line 0800 011 3764','Channel panel, where there is vulnerability to radicalisation'],
+  nat:['EXIT-UK / Exit Hate UK: mentoring for people leaving the far right, and for their families','Report online terrorist content at gov.uk/report-terrorism'],
+  esc:'Talk of planning an attack, targets or weapons: call 999.'},
+ {k:'violence',s:'Fascination with violence',c:'orange',t:'Fascination with extreme violence',
+  signs:['Strong interest in mass-casualty attacks or attackers, without a clear ideology','Seeking out or sharing graphic violent content','Often alongside isolation, neurodiversity, poor mental health or a history of trauma'],
+  first:['Consult the Prevent team: a referral does not need an ideology.','Look at the needs behind it: mental health, neurodiversity, isolation and being out of education or work.'],
+  local:['Prevent advice: 01202 222 777 or dorsetprevent@dorset.police.uk','Connection 24/7 mental health line 0800 652 0190; Steps2Wellbeing (self-referral)','GP, for a neurodiversity assessment or mental health review'],
+  nat:['Shout: text 85258 (24/7 crisis text support)'],
+  esc:'Specific threats or plans to harm others: call 999.'},
+ {k:'weapons',s:'Weapons',c:'blue',t:'Weapon carrying',
+  signs:['Carrying, or talking about carrying, a knife "for protection"','Unexplained injuries, or links to people or places known for violence','Known to BCP’s under-18 focused deterrence roles before turning 18'],
+  first:['Ask about safety and why they carry. Fear is a common reason.','Share intelligence with Dorset Police. If they were known to the knife crime worker or youth justice worker, ask for a handover at 17½.'],
+  local:['Changes Are Made: Bournemouth and Poole knife crime charity offering education and support for young people up to 30 (changesaremade.com, 07395 016180)','No Limits emergency department youth workers, ages 11–25, via ED staff at Royal Bournemouth and Poole hospitals','Liaison and Diversion in custody or at court: 01202 705526'],
+  nat:['Crimestoppers 0800 555 111 (anonymous reporting)'],
+  esc:'A weapon is present or someone is being threatened: call 999.'},
+ {k:'drugs',s:'Drugs and county lines',c:'green',t:'Drugs, county lines and exploitation',
+  signs:['Unexplained money, phones, travel or debts','New, older associates; going missing; cuckooing','Drug use alongside involvement in supply'],
+  first:['Treat it as possible exploitation as well as offending.','Discuss an NRM referral (adults must consent) or submit a Duty to Notify. Share intelligence with Dorset Police.'],
+  local:['We Are With You BCP, dedicated 18–25 worker: 01202 558855','Safecall post-18 exploitation mentoring (listed in the ASC guide for referrals at 17½; confirm the referral route with the ASC Hub)','Adult safeguarding concern (s42) if they have care and support needs'],
+  nat:['Missing People SafeCall: 116 000, for victims of county lines exploitation and their families','Modern Slavery & Exploitation Helpline: 08000 121 700 (24/7)'],
+  esc:'Immediate danger, or being held or forced to deal: call 999.'},
+ {k:'asb',s:'Anti-social behaviour',c:'purple',t:'Anti-social behaviour escalating towards violence',
+  signs:['Repeated warnings, or group ASB in hotspot areas','Intimidation, criminal damage or threats','Behaviour getting more serious over time'],
+  first:['Talk to the BCP Community Safety ASB team early, before enforcement escalates.','Ask that any police or ASB outcome includes a supportive condition (for example an ASB awareness course or substance misuse support), not punishment alone.'],
+  local:['BCP Community Safety ASB team: warnings, notices and problem-solving','Immediate Justice (adults 18+, referred by Dorset Police after an out-of-court resolution): reparation, ASB awareness courses and community conferencing'],
+  nat:['Respect Orders (Crime and Policing Act 2026): will allow positive requirements that tackle the causes of ASB, once in force'],
+  esc:'Violence or threats: contact the police. Repeated ASB with no response: victims can ask for an ASB case review.'},
+ {k:'needs',s:'Underlying needs',c:'blue',t:'Underlying needs',
+  signs:['Unstable housing, debt or no income','Isolation or no trusted adult','Out of education, training or work'],
+  first:['Address the practical needs alongside the behaviour. They often drive it.','Ask GP social prescribing link workers for positive activities and peer groups: councils, police, job centres and housing can refer, and self-referral is encouraged.'],
+  local:['Housing: Duty to Refer via the Housing Assistance Referral Portal (with consent)','Steps2Wellbeing; GP social prescribing link workers; UP in BCP youth services','Jobcentre work coach: Youth Guarantee (18–21)'],
+  nat:['Become (care-experienced, any age): 0800 023 2033','Shout: text 85258'],
+  esc:'Homeless tonight: email bcphousingadvice@bcpcouncil.gov.uk, copy housingoptionsdm@bcpcouncil.gov.uk, and put URGENT in the subject.'}
+];
+let cTag='all';
+const cf=document.getElementById('concernFilters');
+cf.innerHTML=[['all','All concerns'],...CONCERNS.map(x=>[x.k,x.s])].map(([k,v])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='all'}">${esc(v)}</button>`).join('');
+const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function renderConcerns(){
+  document.getElementById('concernCards').innerHTML=CONCERNS.filter(x=>cTag==='all'||x.k===cTag).map(x=>`<div class="card concern" data-c="${x.c}"><h4>${esc(x.t)}</h4><p class="lbl">What you might see</p>${ul(x.signs)}<p class="lbl">First steps</p>${ul(x.first)}<p class="lbl">Local (BCP and Dorset)</p>${ul(x.local)}<p class="lbl">National</p>${ul(x.nat)}<p class="esc"><strong>Escalate:</strong> ${esc(x.esc)}</p></div>`).join('');
+}
+cf.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cTag=b.dataset.k;cf.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));renderConcerns();});
+renderConcerns();
+
+/* ---------- below-threshold checklist ---------- */
+const CHECK2=[
+ ['Decision','ASC eligibility decision recorded, with reasons. s9 (appearance of need) and s42 (care and support needs and risk of abuse) considered'],
+ ['Decision','Young person told the outcome and what happens next'],
+ ['Concern','Concern(s) recorded: misogyny or VAWG, extremist ideas, fascination with violence, weapons, drugs or county lines, ASB'],
+ ['Concern','Risk to others considered: police informed or intelligence shared where needed; Prevent advice sought where relevant'],
+ ['Plan','Lead professional named and agreed with the young person (for care leavers, usually the PA)'],
+ ['Plan','Prevention plan recorded (Care Act s2): goals, actions, who and by when'],
+ ['Plan','Post-18 multi-agency risk management meeting (MARM) requested if several agencies are involved'],
+ ['Referrals','Referrals made with consent, using the services by concern; NRM or Duty to Notify where exploitation is suspected'],
+ ['Referrals','Underlying needs addressed: housing, mental health, neurodiversity, substance use, education or work'],
+ ['Review','Review date set (within 3 months) and triggers for early review and escalation agreed']
+];
+const cl2=document.getElementById('checkList2');
+let grp2='';
+cl2.innerHTML=CHECK2.map(([g,t],i)=>{const h=g!==grp2?`<h3>${esc(g)}</h3>`:'';grp2=g;return h+`<label><input type="checkbox" data-i="${i}"><span>${esc(t)}</span></label>`;}).join('');
+document.getElementById('copyChecklist2').addEventListener('click',()=>{
+  const b=[...cl2.querySelectorAll('input')];
+  const txt=['BELOW-THRESHOLD CHECKLIST ('+new Date().toLocaleDateString('en-GB')+')',...CHECK2.map(([g,t],i)=>(b[i].checked?'[x] ':'[ ] ')+g+': '+t)].join('\n');
+  copy(txt,document.getElementById('copyMsg3'));
+});
+document.getElementById('copyBelowLink').addEventListener('click',()=>{
+  const m=document.getElementById('belowLinkMsg'); const t=document.getElementById('belowLink').textContent;
+  copy(t,{set textContent(v){m.textContent=v.startsWith('Copied')?'Copied.':v;}});
+});
+
 /* ---------- checklist ---------- */
 const CHECK=[
  ['Young person','Young person present, or their views recorded in their own words'],
@@ -722,6 +874,7 @@ document.getElementById('copyChecklist').addEventListener('click',()=>{
   const txt=['TRANSITION HANDOVER CHECKLIST ('+new Date().toLocaleDateString('en-GB')+')',...CHECK.map(([g,t],i)=>(b[i].checked?'[x] ':'[ ] ')+g+': '+t)].join('\n');
   copy(txt,document.getElementById('copyMsg2'));
 });
+fromHash();
 })();
 </script>
 </body>
