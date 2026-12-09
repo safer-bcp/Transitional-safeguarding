@@ -179,6 +179,11 @@ input[type="search"]{width:100%;max-width:420px;font:inherit;padding:9px 12px;bo
 .stat p{font-size:.92rem}
 .stat .note{font-size:.82rem;color:var(--muted)}
 .concern h4{font-size:1.05rem}
+.pa-roles{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.pa-roles span{background:var(--s-purple);color:var(--t-purple);font-size:.84rem;font-weight:700;padding:4px 10px;border-radius:2px}
+.cl-links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.cl-links a{display:inline-block;font-weight:700;font-size:.92rem;border:1px solid var(--sb-light-purple);background:var(--surface);color:var(--t-purple);padding:8px 12px;border-radius:var(--radius);text-decoration:none}
+.cl-links a:hover{background:var(--s-purple)}
 .routes{display:grid;gap:12px;grid-template-columns:1fr;margin:8px 0 6px}
 @media (min-width:820px){.routes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .route{display:flex;flex-direction:column;justify-content:flex-start;font:inherit;text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:var(--radius);padding:14px 16px;color:var(--text);box-shadow:var(--shadow)}
@@ -237,6 +242,7 @@ footer p{margin:0 0 8px;max-width:700px}
     <button role="tab" aria-selected="true" data-tab="start" data-c="pink">Start here</button>
     <button role="tab" aria-selected="false" data-tab="check" data-c="blue">Needs &amp; risk check</button>
     <button role="tab" aria-selected="false" data-tab="below" data-c="green">Below ASC threshold</button>
+    <button role="tab" aria-selected="false" data-tab="careleavers" data-c="purple">Care leavers</button>
     <button role="tab" aria-selected="false" data-tab="pathway" data-c="orange">Transition pathway</button>
     <button role="tab" aria-selected="false" data-tab="legal" data-c="purple">Legal levers</button>
     <button role="tab" aria-selected="false" data-tab="works" data-c="green">Evidence-based approaches</button>
@@ -287,6 +293,7 @@ footer p{margin:0 0 8px;max-width:700px}
   <ol>
     <li><strong>Needs &amp; risk check:</strong> tick what you know about the person to get suggested actions, legal levers and services. You can copy the summary into case notes.</li>
     <li><strong>Below ASC threshold:</strong> for young adults who do not meet Adult Social Care criteria: a pathway, services by type of concern, a checklist and local data. It has its own direct link for partners.</li>
+    <li><strong>Care leavers:</strong> the Personal Adviser’s role, the pathway plan, the Extended Offer after 21 and the BCP Local Offer, with links to My Journey.</li>
     <li><strong>Transition pathway:</strong> what should happen from 17 to 25, and when.</li>
     <li><strong>Services:</strong> a searchable directory. Services shaded orange stop at 18 or 19, so plan the handover early.</li>
     <li><strong>Further guidance:</strong> national guidance beyond the YEF (inspectorates, NICE, SAR learning) with notes on how to use each one in BCP.</li>
@@ -374,6 +381,72 @@ footer p{margin:0 0 8px;max-width:700px}
   <p class="meta" style="margin-top:12px;color:var(--muted);font-size:.84rem">Contacts checked online in December 2026. Confirm referral routes and age limits locally before relying on them.</p>
 </section>
 
+<!-- CARE LEAVERS -->
+<section class="panel" id="careleavers" data-c="purple" role="tabpanel">
+  <h2>Care leavers</h2>
+  <p class="lead">For care-experienced young adults aged 18 to 25, BCP’s Care Experienced Young People (CEYP) service is the lead, through the young person’s Personal Adviser (PA). Work with the PA, not around them. This section summarises the PA role and the BCP Local Offer for care leavers (2026).</p>
+  <div class="callout"><p><strong>CEYP Duty Team:</strong> <strong>01202 118500</strong> · ceypduty@bcpcouncil.gov.uk (Monday to Friday, 9am to 5pm). Evenings and weekends: <strong>01202 738256</strong> · childrensoohs@bcpcouncil.gov.uk. Call the Duty Team if you do not know who the PA is, if the PA is away, or if the young person is on the Extended Offer.</p></div>
+  <div class="cl-links">
+    <a href="https://www.myjourneybcp.co.uk/i-am-care-experienced/the-help-you-can-receive" target="_blank" rel="noopener">My Journey: the help care leavers can receive &#8599;</a>
+    <a href="https://www.myjourneybcp.co.uk/asset-library/Local-Offer-2026.pdf" target="_blank" rel="noopener">BCP Local Offer for Young Adults 2026 (PDF, 11.5 MB) &#8599;</a>
+  </div>
+  <p class="meta" style="color:var(--muted);font-size:.84rem">My Journey is BCP’s website for care-experienced young people. Share it with them directly.</p>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h4>The Personal Adviser</h4><ul class="tight">
+      <li>The PA starts working with the young person at 16, alongside their social worker, and becomes their lead professional when they turn 18.</li>
+      <li>Every care leaver should know who their PA is and how to contact them.</li>
+      <li>PAs visit at home and in the community at least every 8 weeks until 21, more often if there is a clear need.</li>
+      <li>Support continues to 21, or to 25 if the young person is in higher education or needs ongoing support.</li>
+    </ul></div>
+    <div class="card"><h4>The pathway plan</h4><ul class="tight">
+      <li>Replaces the care plan from 15 years and 9 months, and is co-produced with the young person: “It is their life and their plan.”</li>
+      <li>Covers health and development, family and friends, money and budgeting, housing, and education, training and work.</li>
+      <li>Reviewed at least every 6 months, and within 28 working days of a major change or significant event.</li>
+      <li>With consent, other services (housing, education, health) can contribute.</li>
+    </ul></div>
+    <div class="card"><h4>After 21: the Extended Offer</h4><ul class="tight">
+      <li>At 21 the PA usually stops working with the young person, unless they are at university or still need one-to-one support.</li>
+      <li>They can still get help, advice and guidance from the Duty Team, and from the 333 Hub, up to their 25th birthday, with a yearly check-in.</li>
+      <li>If a young person on the Extended Offer hits a crisis, a PA can be reallocated with their consent. Ask the Duty Team.</li>
+    </ul></div>
+    <div class="card"><h4>333 Hub</h4><ul class="tight">
+      <li>A safe, confidential space in central Bournemouth to meet the PA, other care leavers and services such as the Jobcentre, Housing and the Virtual School, through regular drop-ins.</li>
+      <li>Includes a café, washing machine and shower, the INSIGHT care leavers’ forum, and an evening group for unaccompanied asylum-seeking care leavers.</li>
+      <li>Open on weekdays from 11am. Ask the PA or Duty Team for the address and current opening times.</li>
+    </ul></div>
+  </div>
+
+  <h3>What a PA does</h3>
+  <div class="pa-roles" aria-label="Roles a Personal Adviser plays">
+    <span>Advocate</span><span>Listening ear</span><span>Housing adviser</span><span>Money management support</span><span>Education adviser</span><span>CV writer</span><span>Appointment support</span><span>Service coordinator</span><span>Information provider</span><span>Character reference</span><span>Voice of reason</span><span>Their champion and biggest fan</span>
+  </div>
+
+  <h3>Local Offer highlights (2026)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Area</th><th>What care leavers can get</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Money</strong></td><td>An Aspirations Fund for those turning 18 on or after 1 June 2026 (£400 at 18–19, £200 at 19–20, £125 at 20–21 each year; unused money rolls over until 25). Help to claim benefits from 18, a weekly allowance while waiting for a first wage or benefit payment, food parcels or foodbank vouchers in an emergency, and one form of ID paid for.</td></tr>
+      <tr><td><strong>Housing</strong></td><td>A My Accommodation Pathway (MAP) with a young person’s Housing Options Officer from 17. Staying Put with foster carers to 21; Supported Lodgings and semi-independent accommodation (16–24). Setting Up Home Grant of up to £3,000 (if they turned 18 on or after 1 April 2023). Council Tax discount of up to 100% at 18–23 and up to 50% at 24 (BCP, Dorset or New Forest).</td></tr>
+      <tr><td><strong>Health</strong></td><td>Free prescriptions, dental treatment and eye checks to 25. The CEYP nurse can provide a Health Passport (a summary of their health in care). Confidential counselling, including 24/7 support, through Perkbox.</td></tr>
+      <tr><td><strong>Education and work</strong></td><td>£3,000 a year at university and a £3,000 apprenticeship bursary. Priority council work experience, mentoring and a guaranteed interview for council roles where they meet the essential criteria.</td></tr>
+      <tr><td><strong>Voice and rights</strong></td><td>The INSIGHT forum (to 25), the Corporate Parenting Board, independent advocacy through Coram Voice, and the right to see their care records.</td></tr>
+      <tr><td><strong>Young parents</strong></td><td>Family Hubs, Babies Matter groups, and help with maternity grants and childcare.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta" style="color:var(--muted);font-size:.84rem;margin-top:6px">Amounts and conditions apply. Check the full Local Offer or ask the PA before telling a young person what they will get.</p>
+
+  <h3>Working with the CEYP service</h3>
+  <ol>
+    <li>Ask the young person who their PA is. If they do not know, or are over 21, contact the Duty Team.</li>
+    <li>Check their care leaver category (see <em>Legal levers</em>). Qualifying care leavers may not have a PA.</li>
+    <li>With consent, involve the PA in assessments, safeguarding and risk meetings, and ask for a pathway plan review within 28 working days after a significant event such as an arrest, a safeguarding concern or losing their home.</li>
+    <li>If they are on the Extended Offer and in crisis, ask the Duty Team about reallocating a PA.</li>
+    <li>Remind them to tell the Jobcentre they are a care leaver, so the extra help can be applied.</li>
+  </ol>
+  <p class="meta" style="color:var(--muted);font-size:.84rem">Sources: BCP Council, <a href="https://www.myjourneybcp.co.uk/asset-library/Local-Offer-2026.pdf" target="_blank" rel="noopener">Local Offer for Young Adults 2026</a>; <a href="https://www.myjourneybcp.co.uk/i-am-care-experienced/the-help-you-can-receive" target="_blank" rel="noopener">My Journey</a>; BCP CEYP service briefing for the ASC Contact Centre; Children Act 1989 guidance (Volume 3) and Children and Social Work Act 2017 guidance. Checked December 2026.</p>
+</section>
+
 <!-- PATHWAY -->
 <section class="panel" id="pathway" data-c="orange" role="tabpanel">
   <h2>Transition pathway: 17 to 25</h2>
@@ -393,7 +466,7 @@ footer p{margin:0 0 8px;max-width:700px}
   <h2>Legal levers</h2>
   <p class="lead">A practice summary, not legal advice. Discuss complex cases with your manager or Legal Services.</p>
   <h3>Care leaver categories: who is entitled to what</h3>
-  <p>A young person’s care leaver category depends on when, and for how long, they were looked after. It decides the support they can get. Check it on the children’s record or with the Pathways Team.</p>
+  <p>A young person’s care leaver category depends on when, and for how long, they were looked after. It decides the support they can get. Check it on the children’s record or with the CEYP service.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Category</th><th>Who</th><th>Main entitlements</th></tr></thead>
     <tbody>
@@ -548,12 +621,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const TAGS={care:'Care leaver support',safeguard:'Safeguarding',crisis:'Crisis',mh:'Mental health',sub:'Drugs & alcohol',housing:'Housing',cj:'Justice & diversion',exploit:'Exploitation',victim:'Victims & DA',eet:'Work & training',advice:'Advice & advocacy'};
 const SERVICES=[
  {n:'BCP Adult Social Care: safeguarding & assessments',t:['safeguard'],a:'18+',d:'Care Act assessments and s42 safeguarding concerns.',c:'01202 123654 · asc.contactcentre@bcpcouncil.gov.uk · Out of hours 0300 123 9895',local:1},
- {n:'BCP Pathways Team (Care Experienced Young People)',t:['care'],a:'Care leavers 16–25',d:'Personal Adviser to 21, or to 25 on request with an assessed need. After 21: help any time up to 25 via the Duty Team, plus a yearly check-in (the "Extended Offer"). Pathway plans reviewed every 6 months.',c:'Via BCP Children\u2019s Services; ask who the PA is',local:1},
+ {n:'BCP Care Experienced Young People (CEYP) service and Duty Team',t:['care'],a:'Care leavers 16–25',d:'Personal Adviser to 21, or to 25 in higher education or with ongoing support needs; visits at least every 8 weeks until 21. After 21: the Extended Offer, with help from the Duty Team up to 25 and a yearly check-in. Pathway plans reviewed every 6 months, and within 28 working days of a major change. See the Care leavers tab.',c:'Duty Team 01202 118500 · ceypduty@bcpcouncil.gov.uk (Mon–Fri 9am–5pm) · Out of hours 01202 738256 · childrensoohs@bcpcouncil.gov.uk',local:1},
  {n:'Preparing for Adulthood team (BCP)',t:['care','safeguard'],a:'Transition age',d:'Care Act assessment and ongoing support for care-experienced young people with an assessed need. This is the existing bridge into Adult Social Care.',c:'Via the PA or social worker',local:1},
  {n:'BCP Independent Reviewing Officer (IRO) service',t:['care'],a:'Looked after children to 18',d:'Independent of social work line management. IROs chair child in care reviews, work with the young person on their pathway plan from 16, and can challenge the plan through a cause-for-concern notice and formal dispute resolution.',c:'Via the child’s social worker or BCP Children’s Services; confirm the team contact locally',local:1},
- {n:'333 Care Leavers Hub',t:['care'],a:'To 25+',d:'Wellbeing sessions and life-skills workshops, co-designed with care leavers.',c:'Via the PA / Pathways Team',local:1},
- {n:'BCP Care Leaver Local Offer (Oct 2024)',t:['care','housing','eet'],a:'Care leavers',d:'Council Tax discount up to 100% at 18–23 and up to 50% at 24, ending at 25; setting-up-home grant up to £3,000; Joint Housing Assessment from 17; Staying Put to 21; birthday and festival allowances to 21; ID and driving support; custody support; exploitation risk assessment and safety plan; Insight forum.',c:'PA / familyinformation@bcpcouncil.gov.uk (printed copy). Due for review under the new guidance',local:1},
- {n:'Supported Lodgings (BCP)',t:['care','housing'],a:'Care leavers 16–24',d:'Live with a trained, approved host (own room and key) while building independence skills.',c:'Via the Pathways Team',local:1},
+ {n:'333 Care Leavers Hub',t:['care'],a:'Care leavers to 25',d:'Safe, confidential space in central Bournemouth: meet the PA, peers and drop-ins from the Jobcentre, Housing and the Virtual School. Café, washing machine and shower; INSIGHT forum; evening group for unaccompanied asylum-seeking care leavers.',c:'Weekdays from 11am. Address and current opening times via the PA or Duty Team (01202 118500)',local:1},
+ {n:'BCP Local Offer for Young Adults (2026)',t:['care','housing','eet'],a:'Care leavers',d:'Aspirations Fund (for those turning 18 from 1 June 2026); Setting Up Home Grant up to £3,000; Council Tax discount up to 100% at 18–23 and 50% at 24; Staying Put to 21; free prescriptions, dental and eye checks to 25; £3,000 a year at university and £3,000 apprenticeship bursary; priority council work experience and guaranteed interviews; INSIGHT forum.',c:'myjourneybcp.co.uk (My Journey) · Local Offer PDF on My Journey · or ask the PA',local:1},
+ {n:'Supported Lodgings (BCP)',t:['care','housing'],a:'Care leavers 16–24',d:'Live with a trained, approved host (own room and key) while building independence skills.',c:'Via the CEYP service',local:1},
  {n:'Connection 24/7 mental health helpline',t:['crisis','mh'],a:'All ages',d:'Free 24/7 helpline (Dorset HealthCare); route into crisis support and The Retreat.',c:'0800 652 0190 or NHS 111',local:1},
  {n:'The Retreat, Bournemouth',t:['crisis','mh'],a:'Adults',d:'Drop-in crisis support, an alternative to A&E. Check opening times.',c:'Via Connection 0800 652 0190',local:1},
  {n:'Steps2Wellbeing (NHS Talking Therapies)',t:['mh','eet'],a:'Adults with a Dorset GP',d:'CBT, guided self-help, courses, employment advice.',c:'Self-refer online (steps2wellbeing.co.uk) or by phone',local:1},
@@ -655,17 +728,17 @@ function buildResult(){
   if(age==='u18'){acts.push('Under 18: ask Children’s Services to start a Care Act s58 transition assessment now, and agree a named ASC contact before the 18th birthday.');legs.add('s58');}
   if(hist==='cl'){
     legs.add('cats');tags.add('care');
-    if(cat==='fr'){acts.push('Former relevant care leaver: confirm who their Personal Adviser is (to 21, or to 25 on request) and check the pathway plan. Ask whether the Preparing for Adulthood team has completed a Care Act assessment. After 21, the Duty Team can help up to 25.');legs.add('leaving');legs.add('cwsa');}
-    if(cat==='q'){acts.push('Qualifying care leaver: there is no automatic Personal Adviser or pathway plan, only advice and assistance from Children’s Services (help with education or training can continue to 25). ASC may be the main statutory service involved, so consider a s9 assessment and ask the Pathways Team what support they can offer.');legs.add('s9');}
+    if(cat==='fr'){acts.push('Former relevant care leaver: confirm who their Personal Adviser is (to 21, or to 25 on request) and check the pathway plan. Ask whether the Preparing for Adulthood team has completed a Care Act assessment. After 21, the CEYP Duty Team (01202 118500) can help up to 25. See the Care leavers tab.');legs.add('leaving');legs.add('cwsa');}
+    if(cat==='q'){acts.push('Qualifying care leaver: there is no automatic Personal Adviser or pathway plan, only advice and assistance from Children’s Services (help with education or training can continue to 25). ASC may be the main statutory service involved, so consider a s9 assessment and ask the CEYP service what support they can offer.');legs.add('s9');}
     if(cat==='er'){acts.push('Eligible or relevant (16–17): Children’s Services lead, with a Personal Adviser and pathway plan. If they are still looked after, ask the social worker to discuss this check and the transition plan at the final child in care review, chaired by the Independent Reviewing Officer (IRO), and to invite the named ASC worker where appropriate.');legs.add('iro');legs.add('s58');}
-    if(cat==='ns'){acts.push('Care leaver category not confirmed: check it on the children’s record or with the Pathways Team. It decides whether they have a Personal Adviser, a pathway plan and the Local Offer.');}
+    if(cat==='ns'){acts.push('Care leaver category not confirmed: check it on the children’s record or with the CEYP service. It decides whether they have a Personal Adviser, a pathway plan and the Local Offer.');}
   }
   if(age==='u18'&&hist==='cl'&&cat!=='er'){acts.push('If they are still looked after, ask for this check to be discussed at their final child in care review, chaired by the IRO, before they turn 18.');legs.add('iro');}
   if(hist==='nla'&&cpcin){acts.push('CP or CIN history but no history of being looked after: there is no PA or Local Offer, so ASC may be the only statutory service involved. Consider a s9 assessment and record the transition gap.');legs.add('s9');}
   if(hist==='nla'&&!cpcin){acts.push('No history of being looked after and no CP or CIN history recorded: check with Children’s Services for any earlier involvement, and consider a s9 assessment if care and support needs appear.');legs.add('s9');}
   if(hist==='cl'&&cpcin){acts.push('Earlier CP or CIN involvement: ask for the children’s chronology so this history is not lost at 18.');}
   if(hist==='unk'&&cpcin){acts.push('CP or CIN history: check whether they were ever looked after, as this decides whether they have care leaver entitlements.');legs.add('cats');legs.add('s9');}
-  if(age==='21'&&hist==='cl'&&cat==='fr'){acts.push('Aged 21 or over: make sure they know they can ask to keep a PA to 25, or get help through the Duty Team and the yearly check-in (Extended Offer). Ofsted found support drops off after 21.');legs.add('bcpss');}
+  if(age==='21'&&hist==='cl'&&cat==='fr'){acts.push('Aged 21 or over: make sure they know they can ask to keep a PA to 25, or get help through the CEYP Duty Team (01202 118500) and the yearly check-in (Extended Offer). A PA can be reallocated with consent in a crisis. Ofsted found support drops off after 21.');legs.add('bcpss');}
   sel.forEach(i=>{i.act.forEach(a=>acts.push(a));i.leg.forEach(l=>legs.add(l));i.tags.forEach(t=>tags.add(t));(i.works||[]).forEach(w=>works.add(w));});
   if(!sel.length&&hist==='unk'&&!cpcin){return {html:'<div class="callout"><p>Tick at least one item to see suggestions.</p></div>',text:''};}
   const svc=SERVICES.filter(s=>s.t.some(t=>tags.has(t)));
