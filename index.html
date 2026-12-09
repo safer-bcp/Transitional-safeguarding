@@ -11,14 +11,15 @@
 :root{
   --sb-dark-purple:#361e54; --sb-pink:#b80667; --sb-blue:#1d84c3; --sb-light-purple:#7f3d97;
   --sb-green:#4d9d47; --sb-orange:#f37321; --sb-grey:#717375;
-  --bg:#f4f3f6; --surface:#ffffff; --surface-2:#efecf3; --text:#231733; --muted:#5c5e60; --line:#dcd6e4;
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f3f3f3; --text:#361e54; --muted:#5c5e60; --line:#d9d9d9;
   --brand:#361e54; --brand-ink:#ffffff; --heading:#361e54;
   --accent:#7f3d97; --accent-soft:#f1e8f5;
-  --link:#7f3d97; --focus:#1d84c3;
-  /* accessible text tones of each brand colour (≥4.5:1 on white) */
-  --t-pink:#b80667; --t-blue:#15649a; --t-purple:#7f3d97; --t-green:#2f6e2a; --t-orange:#a9480b;
-  --s-pink:#fbe6f0; --s-blue:#e3f1fa; --s-purple:#f1e8f5; --s-green:#e7f3e5; --s-orange:#fdeee3;
-  --radius:4px; --shadow:0 1px 2px rgba(54,30,84,.06),0 1px 3px rgba(54,30,84,.08);
+  --link:#7f3d97; --focus:#361e54;
+  /* small text: only dark-purple, pink and light-purple pass on white (brand guidance); blue, green and orange are block colours */
+  --t-pink:#b80667; --t-blue:#361e54; --t-purple:#7f3d97; --t-green:#361e54; --t-orange:#361e54;
+  /* no tints in the brand: quiet panels use panel-gray, colour comes from solid blocks */
+  --s-pink:#f3f3f3; --s-blue:#f3f3f3; --s-purple:#f3f3f3; --s-green:#f3f3f3; --s-orange:#f3f3f3;
+  --radius:0; --shadow:none; --tint:#533d67;
   --topbar:#ffffff;
 }
 :root{color-scheme:light}
@@ -39,16 +40,16 @@ a{color:var(--link)}
 header.hero{background:var(--sb-dark-purple);color:#fff;position:relative;overflow:hidden}
 header.hero .wrap{position:relative;z-index:1;padding-top:30px;padding-bottom:34px}
 .hero .motif{position:absolute;right:-40px;top:-30px;width:330px;height:330px;opacity:.9;pointer-events:none}
-.hero .motif span{position:absolute;width:110px;height:110px;background:rgba(255,255,255,.1)}
+.hero .motif span{position:absolute;width:112px;height:112px;background:var(--tint)}
 .hero .motif span:nth-child(1){left:110px;top:0}
 .hero .motif span:nth-child(2){left:0;top:110px}
-.hero .motif span:nth-child(3){left:110px;top:110px;background:rgba(255,255,255,.04)}
+.hero .motif span:nth-child(3){left:110px;top:110px;background:var(--tint)}
 .hero .motif span:nth-child(4){left:220px;top:110px}
 .hero .motif span:nth-child(5){left:110px;top:220px}
 @media (max-width:700px){.hero .motif{opacity:.45;right:-120px}}
-.eyebrow{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:#e3d6f0}
+.eyebrow{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:#fff}
 h1{font-size:clamp(1.6rem,3.8vw,2.3rem);margin:0 0 8px;line-height:1.15;font-weight:700}
-.sub{margin:0;max-width:720px;color:#f1eaf7}
+.sub{margin:0;max-width:760px;color:#fff}
 .draft{display:inline-block;margin-top:14px;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:2px;background:var(--sb-pink);color:#fff}
 
 /* five-colour block strip, as used on every brand page */
@@ -73,16 +74,16 @@ nav.tabs .tabsel{display:none}
   nav.tabs .tabbtns{display:none}
   nav.tabs .tabsel{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
 }
-[data-c="pink"]{--c:var(--sb-pink);--ct:var(--t-pink);--cs:var(--s-pink)}
-[data-c="blue"]{--c:var(--sb-blue);--ct:var(--t-blue);--cs:var(--s-blue)}
-[data-c="purple"]{--c:var(--sb-light-purple);--ct:var(--t-purple);--cs:var(--s-purple)}
-[data-c="green"]{--c:var(--sb-green);--ct:var(--t-green);--cs:var(--s-green)}
-[data-c="orange"]{--c:var(--sb-orange);--ct:var(--t-orange);--cs:var(--s-orange)}
+[data-c="pink"]{--ch:var(--sb-pink);--c:var(--sb-pink);--ct:var(--t-pink);--cs:var(--s-pink)}
+[data-c="blue"]{--ch:var(--sb-blue);--c:var(--sb-blue);--ct:var(--t-blue);--cs:var(--s-blue)}
+[data-c="purple"]{--ch:var(--sb-light-purple);--c:var(--sb-light-purple);--ct:var(--t-purple);--cs:var(--s-purple)}
+[data-c="green"]{--ch:var(--sb-green);--c:var(--sb-green);--ct:var(--t-green);--cs:var(--s-green)}
+[data-c="orange"]{--ch:var(--sb-dark-purple);--c:var(--sb-orange);--ct:var(--t-orange);--cs:var(--s-orange)}
 
 main{padding:34px 16px 56px}
 section.panel{display:none}
 section.panel.active{display:block}
-h2{font-size:1.6rem;font-weight:400;margin:0 0 10px;color:var(--ct,var(--heading));display:flex;align-items:center;gap:12px;line-height:1.2}
+h2{font-size:clamp(1.7rem,2.6vw,2.25rem);font-weight:400;margin:0 0 12px;color:var(--ch,var(--heading));display:flex;align-items:center;gap:12px;line-height:1.2}
 h2:before{content:"";flex:0 0 16px;height:16px;background:var(--c,var(--sb-dark-purple))}
 h3{font-size:1.08rem;margin:24px 0 8px;color:var(--heading)}
 p.lead{color:var(--muted);margin-top:0;max-width:900px}
@@ -175,7 +176,7 @@ input[type="search"]{width:100%;max-width:420px;font:inherit;padding:9px 12px;bo
 .stats{grid-template-columns:1fr}
 @media (min-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1200px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.stat .num{font-size:2rem;font-weight:700;line-height:1.1;color:var(--ct,var(--heading));margin:0 0 6px}
+.stat .num{font-size:2rem;font-weight:700;line-height:1.1;color:var(--ch,var(--heading));margin:0 0 6px}
 .stat p{font-size:.92rem}
 .stat .note{font-size:.82rem;color:var(--muted)}
 .concern h4{font-size:1.05rem}
@@ -208,6 +209,84 @@ footer img{width:160px;height:auto;display:block}
 footer p{margin:0 0 8px;max-width:700px}
 @media (max-width:640px){footer .fwrap{grid-template-columns:1fr}}
 .sr{position:absolute;left:-9999px}
+
+/* ===== Safer BCP design system: links, buttons and highlights ===== */
+/* Links: light-purple text (7.0:1), bold, with a pink underline; on hover a solid dark-purple block */
+main a,footer a{color:var(--sb-light-purple);font-weight:700;text-decoration:underline;text-decoration-color:var(--sb-pink);text-decoration-thickness:2px;text-underline-offset:3px}
+main a:hover{background:var(--sb-dark-purple);color:#fff;text-decoration-color:var(--sb-dark-purple)}
+main a.tel,main a.mail{white-space:nowrap}
+:focus-visible{outline:2px solid var(--sb-dark-purple);outline-offset:2px;border-radius:0}
+header.hero :focus-visible,footer :focus-visible{outline-color:#fff}
+/* Link buttons: solid light-purple blocks with white text, dark-purple on hover */
+.cl-links a,.guide a.src,a.linkbtn{display:inline-block;background:var(--sb-light-purple);color:#fff;text-decoration:none;font-size:.9rem;font-weight:700;padding:10px 16px;border:0;border-radius:0;margin-top:4px}
+.cl-links a:hover,.guide a.src:hover,a.linkbtn:hover{background:var(--sb-dark-purple);color:#fff}
+.cl-links a:nth-child(2){background:var(--sb-pink)}
+.cl-links a:nth-child(2):hover{background:var(--sb-dark-purple)}
+/* Buttons: square, dark-purple primary; secondary outlined and filling on hover */
+button.btn{border:2px solid var(--sb-dark-purple);background:#fff;color:var(--sb-dark-purple);padding:10px 18px;font-size:.875rem}
+button.btn:hover{background:var(--sb-dark-purple);color:#fff;border-color:var(--sb-dark-purple)}
+button.btn.primary{background:var(--sb-dark-purple);color:#fff}
+button.btn.primary:hover{background:var(--sb-pink);border-color:var(--sb-pink)}
+.sharelink button{border:2px solid var(--sb-dark-purple);color:var(--sb-dark-purple);background:#fff;border-radius:0}
+.sharelink button:hover{background:var(--sb-dark-purple);color:#fff}
+.sharelink code{background:var(--surface-2);border-radius:0;color:var(--sb-dark-purple)}
+/* Filter chips: square, dark-purple outline, solid when selected */
+.chip{border:2px solid var(--line);color:var(--sb-dark-purple);border-radius:0;font-size:.875rem}
+.chip:hover{border-color:var(--sb-dark-purple);color:var(--sb-dark-purple)}
+.chip[aria-pressed="true"]{background:var(--sb-dark-purple);border-color:var(--sb-dark-purple);color:#fff}
+/* Tabs: label style; the active tab carries its section's block colour */
+nav.tabs{border-bottom:1px solid var(--line)}
+nav.tabs button{font-size:.875rem;color:#5c5e60;border-bottom-width:5px;padding:14px 12px 10px}
+nav.tabs button:hover{color:var(--sb-dark-purple);background:var(--surface-2);border-bottom-color:var(--line)}
+nav.tabs button[aria-selected="true"]{color:var(--sb-dark-purple);background:var(--surface-2);border-bottom-color:var(--c,var(--sb-dark-purple))}
+.tabsel select{border:2px solid var(--sb-dark-purple);border-left:8px solid var(--c,var(--sb-dark-purple));border-radius:0;color:var(--sb-dark-purple)}
+/* Route cards on Start here: whole card is clickable; the label is a solid block */
+.route{border:2px solid var(--line);border-left:8px solid var(--c);border-radius:0}
+.route:hover,.route:focus-visible{background:var(--surface-2);border-color:var(--c)}
+.route strong{color:var(--sb-dark-purple)}
+.route em{align-self:flex-start;margin-top:auto;padding:8px 12px;background:var(--sb-dark-purple);color:#fff;font-size:.875rem}
+.route span{margin-bottom:12px}
+.route:hover em,.route:focus-visible em{background:var(--sb-pink)}
+/* Cards and panels: square, flat, solid colour block on top */
+.card{border:1px solid var(--line);border-top:6px solid var(--c,var(--sb-dark-purple));border-radius:0;box-shadow:none;padding:18px 18px 16px}
+fieldset,.tbl-wrap,input[type="search"]{border-radius:0}
+fieldset{border:1px solid var(--line)}
+input[type="search"]{border:2px solid var(--line)}
+input[type="search"]:focus{border-color:var(--sb-dark-purple)}
+/* Callouts: panel-gray with a solid block bar; urgent ones are a solid pink block */
+.callout{background:var(--surface-2);border-left:8px solid var(--sb-light-purple);border-radius:0;padding:14px 18px}
+.callout.warn{background:var(--surface-2);border-color:var(--sb-orange)}
+.callout.danger{background:var(--sb-pink);border-color:var(--sb-dark-purple);color:#fff}
+.callout.danger strong{color:#fff}
+.callout.danger a{color:#fff;text-decoration-color:#fff}
+.callout.danger a:hover{background:#fff;color:var(--sb-pink);text-decoration-color:#fff}
+.concern .esc{background:var(--surface-2);border-left:6px solid var(--sb-pink)}
+.concern .lbl{color:var(--sb-dark-purple);display:flex;align-items:center;gap:6px}
+.concern .lbl:before{content:"";width:10px;height:10px;background:var(--c,var(--sb-dark-purple));flex:0 0 auto}
+.guide .use{background:var(--surface-2);border-left:6px solid var(--c,var(--sb-light-purple))}
+/* Pills and tags: white with a solid colour edge; harmful is a solid pink block */
+.pill{border-radius:0;background:#fff;color:var(--sb-dark-purple);border:2px solid var(--line);padding:2px 8px}
+.pill.high{background:#fff;color:var(--sb-dark-purple);border-color:var(--sb-green)}
+.pill.mod{background:#fff;color:var(--sb-dark-purple);border-color:var(--sb-blue)}
+.pill.low{background:#fff;color:#5c5e60;border-color:var(--line)}
+.pill.harm{background:var(--sb-pink);color:#fff;border-color:var(--sb-pink)}
+.pill.local{background:#fff;color:var(--sb-light-purple);border-color:var(--sb-light-purple)}
+.pa-roles span{background:var(--sb-light-purple);color:#fff;border-radius:0}
+.draft{border-radius:0}
+/* Services that stop at 18/19: orange block with dark-purple text (brand rule for orange) */
+.card.edge{background:#fff;border-color:var(--line);border-top:6px solid var(--sb-orange)}
+.card.edge .edge-note{display:inline-block;background:var(--sb-orange);color:var(--sb-dark-purple);padding:3px 8px}
+.legend{border-radius:0}
+.legend .sw{background:var(--sb-orange);border:0}
+.svc-edge{background:var(--surface-2);border-left:6px solid var(--sb-orange)}
+.check h3{color:var(--sb-dark-purple);display:flex;align-items:center;gap:8px}
+.check h3:before{content:"";width:12px;height:12px;background:var(--sb-orange);flex:0 0 auto}
+.subq{background:var(--surface-2);border-left:4px solid var(--sb-light-purple)}
+th{background:var(--sb-dark-purple)}
+main.wrap{padding-top:36px;padding-bottom:64px}
+h2{align-items:flex-start}
+h2:before{margin-top:.32em}
+tbody tr:nth-child(even) td{background:var(--surface-2)}
 @media print{
   nav.tabs,.tabsel,.btnrow,.filters,input[type="search"],.hero .motif{display:none!important}
   section.panel{display:block!important;page-break-before:always}
@@ -295,7 +374,7 @@ footer p{margin:0 0 8px;max-width:700px}
     <li><strong>Below ASC threshold:</strong> for young adults who do not meet Adult Social Care criteria: a pathway, services by type of concern, a checklist and local data. It has its own direct link for partners.</li>
     <li><strong>Care leavers:</strong> the Personal Adviser’s role, the pathway plan, the Extended Offer after 21 and the BCP Local Offer, with links to My Journey.</li>
     <li><strong>Transition pathway:</strong> what should happen from 17 to 25, and when.</li>
-    <li><strong>Services:</strong> a searchable directory. Services shaded orange stop at 18 or 19, so plan the handover early.</li>
+    <li><strong>Services:</strong> a searchable directory. Services marked orange stop at 18 or 19, so plan the handover early.</li>
     <li><strong>Further guidance:</strong> national guidance beyond the YEF (inspectorates, NICE, SAR learning) with notes on how to use each one in BCP.</li>
     <li><strong>Handover checklist:</strong> use it at the children's-to-adults handover meeting.</li>
   </ol>
@@ -506,7 +585,7 @@ footer p{margin:0 0 8px;max-width:700px}
 <section class="panel" id="services" data-c="blue" role="tabpanel">
   <h2>Service directory</h2>
   <p class="lead">Local (BCP and Dorset) and national services.</p>
-  <p class="legend"><span class="sw" aria-hidden="true"></span>Services shaded orange stop at age 18 or 19. Plan the handover to adult services early.</p>
+  <p class="legend"><span class="sw" aria-hidden="true"></span>Services marked orange stop at age 18 or 19. Plan the handover to adult services early.</p>
   <label class="sr" for="svcSearch">Search services</label>
   <input type="search" id="svcSearch" placeholder="Search e.g. housing, crisis, drugs, WithYou…">
   <div class="filters" id="svcFilters" role="group" aria-label="Filter by need"></div>
@@ -615,6 +694,25 @@ const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&tab
 window.addEventListener('hashchange',fromHash);
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
 tabSel.parentElement.dataset.c=tabs[0].dataset.c;
+
+/* ---------- make phone numbers, emails and web addresses clickable ---------- */
+const LKRE=/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?:[a-z0-9-]+\.)+(?:org\.uk|co\.uk|gov\.uk|nhs\.uk|org|com|net|uk)(?:\/[\w\-\/.]*[\w\/])?)|(\b0\d{3} \d{4} \d{3}\b|\b0\d{3,4} ?\d{3} ?\d{3,4}\b|\b0\d{4} ?\d{6}\b|\b116 ?\d{3}\b)/gi;
+function linkify(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,code,label,select,option,script,style,textarea,.nolink')?NodeFilter.FILTER_REJECT:(LKRE.lastIndex=0,LKRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP)});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{
+    const t=n.nodeValue,f=document.createDocumentFragment();let last=0;LKRE.lastIndex=0;let m;
+    while((m=LKRE.exec(t))){
+      f.appendChild(document.createTextNode(t.slice(last,m.index)));
+      const a=document.createElement('a');a.textContent=m[0];
+      if(m[1]){a.href='mailto:'+m[1];a.className='mail';}
+      else if(m[2]){a.href='https://'+m[2];a.target='_blank';a.rel='noopener';}
+      else{a.href='tel:'+m[3].replace(/\s/g,'');a.className='tel';}
+      f.appendChild(a);last=m.index+m[0].length;
+    }
+    f.appendChild(document.createTextNode(t.slice(last)));n.replaceWith(f);
+  });
+}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- data: services ---------- */
@@ -747,7 +845,7 @@ function buildResult(){
    <div class="block"><h3 style="margin-top:0">Suggested actions</h3><ol>${acts.map(a=>`<li>${esc(a)}</li>`).join('')}</ol></div>
    ${legs.size?`<div class="block"><h3>Legal levers to consider</h3>${[...legs].map(k=>`<div class="card" style="margin-bottom:8px"><h4>${esc(LEGAL[k].n)}</h4><p class="meta">${esc(LEGAL[k].d)}</p></div>`).join('')}</div>`:''}
    ${wk.length?`<div class="block"><h3>Evidence-based options (YEF)</h3>${wk.map(w=>`<p><span class="pill ${w.r}">${RLABEL[w.r]}</span> <strong>${esc(w.n)}</strong>: ${esc(w.p)}</p>`).join('')}</div>`:''}
-   ${svc.length?`<div class="block"><h3>Services</h3>${svc.some(x=>x.edge)?'<p class="legend"><span class="sw" aria-hidden="true"></span>Shaded orange: stops at 18 or 19</p>':''}${svc.map(s=>`<p${s.edge?' class="svc-edge"':''}><strong>${esc(s.n)}</strong><br><span class="meta" style="color:var(--muted);font-size:.86rem">${esc(s.a)} · ${esc(s.c)}</span></p>`).join('')}</div>`:''}
+   ${svc.length?`<div class="block"><h3>Services</h3>${svc.some(x=>x.edge)?'<p class="legend"><span class="sw" aria-hidden="true"></span>Marked orange: stops at 18 or 19</p>':''}${svc.map(s=>`<p${s.edge?' class="svc-edge"':''}><strong>${esc(s.n)}</strong><br><span class="meta" style="color:var(--muted);font-size:.86rem">${esc(s.a)} · ${esc(s.c)}</span></p>`).join('')}</div>`:''}
    <div class="callout warn"><p>These are prompts, not a decision. Record your professional judgement and discuss with your manager.</p></div>`;
   const text=['TRANSITIONAL SAFEGUARDING: NEEDS & RISK CHECK ('+new Date().toLocaleDateString('en-GB')+')',
     'Background: '+({cl:'Care leaver ('+{fr:'former relevant',q:'qualifying',er:'eligible or relevant',ns:'category not confirmed'}[cat]+')',nla:'No history of being looked after',unk:'Not known'}[hist])+' | CP/CIN history: '+([cp&&'CP plan',cin&&'CIN plan'].filter(Boolean).join(', ')||'none recorded')+' | Age: '+({u18:'17',18:'18–20',21:'21–25'}[age]),
@@ -758,7 +856,7 @@ function buildResult(){
   return {html,text};
 }
 let lastText='';
-document.getElementById('runCheck').addEventListener('click',()=>{const r=buildResult();document.getElementById('result').innerHTML=r.html;lastText=r.text;if(innerWidth<820)document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+document.getElementById('runCheck').addEventListener('click',()=>{const r=buildResult();document.getElementById('result').innerHTML=r.html;linkify(document.getElementById('result'));lastText=r.text;if(innerWidth<820)document.getElementById('result').scrollIntoView({behavior:'smooth'});});
 const catQ=document.getElementById('catQ'), rf=document.getElementById('riskForm');
 const syncCat=()=>{catQ.hidden=rf.hist.value!=='cl';};
 rf.addEventListener('change',syncCat);
@@ -769,7 +867,7 @@ function copy(text,msgEl){
   const fallback=()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msgEl.textContent='Copy failed. Select the text manually.';}ta.remove();};
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback);}else fallback();
 }
-document.getElementById('copyCheck').addEventListener('click',()=>{if(!lastText){const r=buildResult();document.getElementById('result').innerHTML=r.html;lastText=r.text;}copy(lastText,document.getElementById('copyMsg'));});
+document.getElementById('copyCheck').addEventListener('click',()=>{if(!lastText){const r=buildResult();document.getElementById('result').innerHTML=r.html;linkify(document.getElementById('result'));lastText=r.text;}copy(lastText,document.getElementById('copyMsg'));});
 
 /* ---------- render: legal ---------- */
 document.getElementById('legalCards').innerHTML=Object.values(LEGAL).map(l=>`<div class="card"><h4>${esc(l.n)}</h4><p class="meta">${esc(l.d)}</p></div>`).join('');
@@ -826,6 +924,7 @@ function renderSvc(){
   const list=SERVICES.filter(s=>(sTag==='all'||s.t.includes(sTag))&&(!q||(s.n+' '+s.d+' '+s.c+' '+s.t.map(t=>TAGS[t]).join(' ')).toLowerCase().includes(q)));
   document.getElementById('svcList').innerHTML=list.map(s=>`<div class="card${s.edge?' edge':''}"><h4>${esc(s.n)}</h4><p>${esc(s.d)}</p><p class="meta"><strong>Ages:</strong> ${esc(s.a)}</p>${s.edge?'<p class="edge-note">Stops at 18 or 19: plan the handover early</p>':''}<p class="meta"><strong>Access:</strong> ${esc(s.c)}</p><p>${s.t.map(t=>`<span class="pill">${esc(TAGS[t])}</span>`).join('')}${s.local?'<span class="pill local">BCP / Dorset</span>':'<span class="pill">National</span>'}</p></div>`).join('')||'<p>No services match.</p>';
   document.getElementById('svcCount').textContent=list.length+' of '+SERVICES.length+' services shown';
+  linkify(document.getElementById('svcList'));
 }
 sf.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sTag=b.dataset.k;sf.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));renderSvc();});
 document.getElementById('svcSearch').addEventListener('input',renderSvc);
@@ -882,6 +981,7 @@ cf.innerHTML=[['all','All concerns'],...CONCERNS.map(x=>[x.k,x.s])].map(([k,v])=
 const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 function renderConcerns(){
   document.getElementById('concernCards').innerHTML=CONCERNS.filter(x=>cTag==='all'||x.k===cTag).map(x=>`<div class="card concern" data-c="${x.c}"><h4>${esc(x.t)}</h4><p class="lbl">What you might see</p>${ul(x.signs)}<p class="lbl">First steps</p>${ul(x.first)}<p class="lbl">Local (BCP and Dorset)</p>${ul(x.local)}<p class="lbl">National</p>${ul(x.nat)}<p class="esc"><strong>Escalate:</strong> ${esc(x.esc)}</p></div>`).join('');
+  linkify(document.getElementById('concernCards'));
 }
 cf.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cTag=b.dataset.k;cf.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));renderConcerns();});
 renderConcerns();
@@ -947,6 +1047,7 @@ document.getElementById('copyChecklist').addEventListener('click',()=>{
   const txt=['TRANSITION HANDOVER CHECKLIST ('+new Date().toLocaleDateString('en-GB')+')',...CHECK.map(([g,t],i)=>(b[i].checked?'[x] ':'[ ] ')+g+': '+t)].join('\n');
   copy(txt,document.getElementById('copyMsg2'));
 });
+linkify(document.querySelector('main'));
 fromHash();
 })();
 </script>
